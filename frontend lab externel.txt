@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Marks Table</title>
+<style>
+table,th,td{border:1px solid black;border-collapse:collapse;padding:5px}
+</style>
+</head>
+<body>
+
+<h3>Student Marks</h3>
+
+<input id="sub" placeholder="Subject">
+<input id="min" placeholder="Min Marks">
+<input id="max" placeholder="Max Marks">
+<button onclick="filterTable()">Filter</button>
+
+<table id="t">
+<thead>
+<tr>
+<th onclick="sortTable(0)">Name</th>
+<th onclick="sortTable(1)">Subject</th>
+<th onclick="sortTable(2)">Marks</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Amit</td><td>Maths</td><td>78</td></tr>
+<tr><td>Riya</td><td>Science</td><td>89</td></tr>
+<tr><td>Karan</td><td>English</td><td>67</td></tr>
+<tr><td>Neha</td><td>Maths</td><td>92</td></tr>
+<tr><td>Raj</td><td>Science</td><td>55</td></tr>
+</tbody>
+</table>
+
+<script>
+function sortTable(n){
+var t=document.getElementById("t"),r,i,x,y,s=0,d="asc";
+while(s==0){
+s=1;r=t.rows;
+for(i=1;i<r.length-1;i++){
+x=r[i].getElementsByTagName("td")[n];
+y=r[i+1].getElementsByTagName("td")[n];
+if((d=="asc"&&x.innerHTML>y.innerHTML)||(d=="desc"&&x.innerHTML<y.innerHTML)){
+r[i].parentNode.insertBefore(r[i+1],r[i]);s=0;break;
+}}
+if(s==1&&d=="asc"){d="desc";s=0;}
+}}
+function filterTable(){
+var sub=document.getElementById("sub").value.toLowerCase();
+var min=document.getElementById("min").value;
+var max=document.getElementById("max").value;
+var t=document.getElementById("t"),r=t.getElementsByTagName("tr"),i,s,m;
+for(i=1;i<r.length;i++){
+s=r[i].getElementsByTagName("td")[1].innerHTML.toLowerCase();
+m=parseInt(r[i].getElementsByTagName("td")[2].innerHTML);
+if((!sub||s==sub)&&(!min||m>=min)&&(!max||m<=max)) r[i].style.display="";
+else r[i].style.display="none";
+}}
+</script>
+
+</body>
+</html>
